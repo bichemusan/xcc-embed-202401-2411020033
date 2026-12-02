@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10233f">
+  <title>STM32 环境监测</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">STM32F407ZET6 · USART1</p>
+        <h1>环境监测</h1>
+        <p class="subtitle">电脑持续接收串口数据，手机读取电脑缓存。</p>
+      </div>
+      <div class="connection">
+        <span id="connectionDot" class="dot"></span>
+        <span id="connectionText">正在检查串口</span>
+      </div>
+    </header>
+
+    <section class="status-row" aria-label="系统状态">
+      <article class="status-card">
+        <span>串口连接</span>
+        <strong id="connectedValue">--</strong>
+      </article>
+      <article class="status-card">
+        <span>传感器</span>
+        <strong id="sensorValue">--</strong>
+      </article>
+      <article class="status-card">
+        <span>数据时效</span>
+        <strong id="staleValue">--</strong>
+      </article>
+    </section>
+
+    <section class="metrics">
+      <article class="metric temperature">
+        <p>温度</p>
+        <div><strong id="temperatureValue">--.-</strong><span>°C</span></div>
+        <small id="temperatureMeta">等待有效样本</small>
+      </article>
+      <article class="metric humidity">
+        <p>相对湿度</p>
+        <div><strong id="humidityValue">--.-</strong><span>%</span></div>
+        <small id="humidityMeta">等待有效样本</small>
+      </article>
+    </section>
+
+    <section class="panel chart-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">最近 180 条有效样本</p>
+          <h2>采样趋势</h2>
+        </div>
+        <span id="sampleCount" class="badge">0 条</span>
+      </div>
+      <canvas id="historyChart" width="1000" height="320"></canvas>
+      <p id="emptyChart" class="empty">尚未收到有效环境数据</p>
+    </section>
+
+    <section class="panel sync-panel">
+      <div>
+        <p class="eyebrow">七字节日期与三秒事务</p>
+        <h2>开发板校时</h2>
+        <p id="syncMessage" class="message">尚未请求校时</p>
+        <p id="syncEvidence" class="evidence">只有实际日期包收到 TIME,OK 才显示成功。</p>
+      </div>
+      <button id="syncButton" type="button">使用电脑时间校时</button>
+    </section>
+
+    <section class="details">
+      <div><span>串口</span><strong id="portValue">--</strong></div>
+      <div><span>样本序号</span><strong id="sequenceValue">--</strong></div>
+      <div><span>ACK 计数</span><strong id="ackValue">--</strong></div>
+      <div><span>最后有效接收</span><strong id="lastValidValue">--</strong></div>
+      <div><span>最后消息</span><strong id="lastMessageValue">--</strong></div>
+      <div><span>服务时间</span><strong id="serverTimeValue">--</strong></div>
+    </section>
+
+    <footer>
+      本页面只显示电脑缓存。关闭手机浏览器不会停止开发板采集。
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
